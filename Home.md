@@ -3,3 +3,4 @@
 **Feel free to use these design docs to become more familiar with my full-stack project: Versify, a clone of Spotify's web client.**
 
 * [MVP List](https://github.com/imartinez921/versify_fullstack/wiki/MVPs)
+* [Schema](https://github.com/imartinez921/versify_full-stack/wiki/Schema)
