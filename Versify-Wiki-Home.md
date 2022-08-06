@@ -1,5 +1,0 @@
-**Welcome to the Versify Wiki!**
-
-Feel free to use these docs to become more familiar with my full-stack project, a clone of Spotify's web client.
-
-* [MVP List](https://github.com/imartinez921/versify_fullstack/wiki/MVPs)
