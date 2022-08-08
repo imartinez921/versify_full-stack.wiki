@@ -4,16 +4,14 @@ Versify, a Spotify clone, is a music player that allows users to discover, save,
 
 ### 2. New account creation, login, and guest/demo login (SAT 8/12/2022, 2 days)
 -   Users can sign up, sign in, and log out
--   Demo login access
+-   Demo login access for seeded database
 
-### 3. Playlists thru Spotify server (MON 8/15/2022, 2 days)
--   Users can access their retrieved playlists on sidebar from the Spotify API
+### 3. Playlists (MON 8/15/2022, 2 days)
 -   Users can create new playlists
 -   Users can edit and save their playlists
 -   Users can delete their playlists
 
-### 4. Liked Songs thru local backend server + Embedded player footer (WED 8/17/2022, 2 days)
--   Users can edit and save Liked Songs to Postgres DB
+### 4. Embedded player footer (WED 8/17/2022, 2 days)
 -   Player implements play, pause, next and back track, and sliding track scanner
 -   Volume slider
 
@@ -24,7 +22,7 @@ Versify, a Spotify clone, is a music player that allows users to discover, save,
 ### 6. Search function (SUN 8/21/2022, 2 days)
 -   Users can access search from button in side bar
 -   Search page retrieves songs/playlists/artists/albums from the Spotify API
--   Stretch: Category filters by All / Songs / Albums / Artists / Playlists
+-   Stretch: Category display filters by All / Songs / Albums / Artists / Playlists
 
 ### 7. Library Page  (TUE 8/23/2022, 2 days)
 -   Users can access their library retrieved from the Spotify API
@@ -34,4 +32,4 @@ Versify, a Spotify clone, is a music player that allows users to discover, save,
 
 ### 9. Bonus / Stretch: Lyrics Button
 -   Users can click lyrics button and view lyrics of the song currently playing
--   Super Stretch: Time the lyrics if there is a Musixmatch API
+-   Users can save/remove Liked Songs
