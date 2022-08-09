@@ -16,30 +16,56 @@
 * `has_many playlists`
 * `has_many likes` (stretch feature)
 
+## `songs`
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| `id`        | integer   | not null, primary key          |
+| `title`     | string    | not null                       |
+| `album_id`  | integer   | not null, indexed, foreign key |
+| `artist_id` | integer   | not null, indexed, foreign key |
+* `album_id` references `albums`
+* `artist_id` references `artists`
+* index on `album_id`
+* index on `artist_id`
+
+
 ## `playlists`
 | column name  | data type | details                        |
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
 | `title`      | string    | not null, indexed, unique      |
 | `user_id`    | integer   | not null, indexed, foreign key |
+| `song_id`    | integer   | not null, indexed, foreign key |
 | `created_at` | datetime  | not null                       |
 | `updated_at` | datetime  | not null                       |
 * `user_id` references `users`
+* `song_id` references `songs`
 * index on `user_id`
+* index on `song`
 * `belongs_to user`
-* `has_many songs` (songs sourced from Spotify API)
+* `has_many songs`
+
+## `queue`
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| `id`        | integer   | not null, primary key          |
+| `song_id`   | integer   | not null, indexed, foreign key |
+| `created_at`| datetime  | not null                       |
+| `updated_at`| datetime  | not null                       |
+* `song_id` references `songs`
+* index on `song_id`
 
 ## `liked songs` (stretch feature)
 | column name  | data type | details                        |
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
-| `user_id`    | integer   | not null, indexed, foreign key |
 | `song_id`    | integer   | not null, indexed, foreign key |
+| `user_id`    | integer   | not null, indexed, foreign key |
 | `created_at` | datetime  | not null                       |
 | `updated_at` | datetime  | not null                       |
 * This is a joins table.
+* `song_id` references `songs`
 * `user_id` references `users`
-* `song_id` references `songs` (songs sourced from Spotify API)
 * index on `[:song_id, :user_id], unique: true`
 * `belongs_to song`
 * `belongs_to user`
