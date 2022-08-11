@@ -4,3 +4,4 @@
 
 * [MVP List](https://github.com/imartinez921/versify_fullstack/wiki/MVPs)
 * [Schema](https://github.com/imartinez921/versify_full-stack/wiki/Schema)
+* [Sample State](https://github.com/imartinez921/versify_full-stack/wiki/Sample-State)
