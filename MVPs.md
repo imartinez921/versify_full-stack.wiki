@@ -30,6 +30,11 @@ Versify, a Spotify clone, is a music player that allows users to discover, save,
 
 ### 8. Production README (THU 8/25/2022, 0.5 days)
 
+### 9. Bonus / Stretch: Liked Songs
+-   Users can save/remove Liked Songs
+
 ### 9. Bonus / Stretch: Lyrics Button
 -   Users can click lyrics button and view lyrics of the song currently playing
--   Users can save/remove Liked Songs
+
+### 10. Bonus / Stretch: Queue Function
+-   Users can add songs to a queue, which player will execute in order
