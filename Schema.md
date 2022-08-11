@@ -6,6 +6,7 @@
 | `id`              | integer   | not null, primary key     |
 | `username`        | string    | not null, indexed, unique |
 | `email`           | string    | not null, indexed, unique |
+| `birthday`        | date      | not null                  | 
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
@@ -14,19 +15,61 @@
 * index on `email, unique: true`
 * index on `session_token, unique: true`
 * `has_many playlists`
-* `has_many likes` (stretch feature)
+* `has_many likings` (stretch feature)
+
 
 ## `songs`
-| column name | data type | details                        |
-|-------------|-----------|--------------------------------|
-| `id`        | integer   | not null, primary key          |
-| `title`     | string    | not null                       |
-| `album_id`  | integer   | not null, indexed, foreign key |
-| `artist_id` | integer   | not null, indexed, foreign key |
+| column name  | data type | details                         |
+|--------------|-----------|---------------------------------|
+| `id`         | integer   | not null, primary key           |
+| `title`      | string    | not null, indexed               |
+| `artist_id`  | integer   | not null, indexed, foreign key  |
+| `album_id`   | integer   | not null, indexed, foreign key  |
+| `tracknum`   | integer   | not null,                       |
+| `duration`   | integer   | not null, indexed, foreign key  |
+| `created_at` | datetime  | not null                        |
+| `updated_at` | datetime  | not null                        |
+* `duration` is song length in seconds
 * `album_id` references `albums`
 * `artist_id` references `artists`
-* index on `album_id`
+* index on `title`
 * index on `artist_id`
+* index on `album_id`
+* `belongs_to song_artist`
+* `belongs_to album`
+* `belongs_to playlist`
+* `has_one like` (bonus/stretch feature)
+* `belongs_to queue` (bonus/stretch feature)
+
+
+## `albums`
+| column name  | data type | details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `title`      | string    | not null, indexed              |
+| `artist_id`  | integer   | not null, indexed, foreign key |
+| `year`       | integer   | not null                       |
+| `genre`      | string    | not null                       |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
+* `artist_id` references `artists`
+* index on `title`
+* index on `artist_id`
+* `belongs_to album_artist`
+* `has_many tracks`
+
+
+## `artists`
+| column name  | data type | details                         |
+|--------------|-----------|---------------------------------|
+| `id`         | integer   | not null, primary key           |
+| `name`       | string    | not null, indexed               |
+| `album_id`   | integer   | not null, indexed, foreign key  |
+| `track_id`   | integer   | not null, indexed, foreign key  |
+| `created_at` | datetime  | not null                        |
+| `updated_at` | datetime  | not null                        |
+* `album_id` references `albums`
+* `track_id` references `songs`
 
 
 ## `playlists`
@@ -35,27 +78,15 @@
 | `id`         | integer   | not null, primary key          |
 | `title`      | string    | not null, indexed, unique      |
 | `user_id`    | integer   | not null, indexed, foreign key |
-| `song_id`    | integer   | not null, indexed, foreign key |
 | `created_at` | datetime  | not null                       |
 | `updated_at` | datetime  | not null                       |
 * `user_id` references `users`
-* `song_id` references `songs`
 * index on `user_id`
-* index on `song`
 * `belongs_to user`
 * `has_many songs`
 
-## `queue`
-| column name | data type | details                        |
-|-------------|-----------|--------------------------------|
-| `id`        | integer   | not null, primary key          |
-| `song_id`   | integer   | not null, indexed, foreign key |
-| `created_at`| datetime  | not null                       |
-| `updated_at`| datetime  | not null                       |
-* `song_id` references `songs`
-* index on `song_id`
 
-## `liked songs` (stretch feature)
+## `liked songs` (bonus/stretch feature)
 | column name  | data type | details                        |
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
@@ -71,4 +102,13 @@
 * `belongs_to user`
 
 
-
+## `queue` (bonus/stretch feature)
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| `id`        | integer   | not null, primary key          |
+| `song_id`   | integer   | not null, indexed, foreign key |
+| `created_at`| datetime  | not null                       |
+| `updated_at`| datetime  | not null                       |
+* `song_id` references `songs`
+* index on `song_id`
+* `has_many queued_songs`
