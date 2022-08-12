@@ -1,0 +1,25 @@
+- `/`
+	- `Splash` home page
+- `/login`
+	- `SessionForm`
+- `/signup`
+	- `SessionForm`
+- `/playlists/new`
+	- `PlaylistForm`
+- `/playlists/:id`
+	- `PlaylistContainer`
+- `/albums/:id`
+	- `AlbumContainer`
+- `/artist/:id`
+	- `ArtistContainer`
+- `/search/query?`
+	- `SearchForm`
+	- `SearchFormIndex`
+	- `/search/artists`
+		- `ArtistIndex`
+	- `/search/albums`
+		- `AlbumIndex`
+	-  `/search/playlists`
+		- `PlaylistIndex`
+	- `/search/songs`
+		- `SongIndex`
