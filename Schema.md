@@ -73,13 +73,14 @@
 
 
 ## `playlists`
-| column name  | data type | details                        |
-|--------------|-----------|--------------------------------|
-| `id`         | integer   | not null, primary key          |
-| `title`      | string    | not null, indexed, unique      |
-| `user_id`    | integer   | not null, indexed, foreign key |
-| `created_at` | datetime  | not null                       |
-| `updated_at` | datetime  | not null                       |
+| column name   | data type | details                        |
+|---------------|-----------|--------------------------------|
+| `id`          | integer   | not null, primary key          |
+| `title`       | string    | not null, indexed, unique      |
+| `description` | string    | not null                       |
+| `user_id`     | integer   | not null, indexed, foreign key |
+| `created_at`  | datetime  | not null                       |
+| `updated_at`  | datetime  | not null                       |
 * `user_id` references `users`
 * index on `user_id`
 * `belongs_to user`
