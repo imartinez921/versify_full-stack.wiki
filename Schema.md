@@ -20,20 +20,26 @@
 
 
 ## `songs`
-| column name  | data type | details                         |
-|--------------|-----------|---------------------------------|
-| `id`         | integer   | not null, primary key           |
-| `title`      | string    | not null, indexed               |
-| `album_id`   | integer   | not null, indexed, foreign key  |
-| `tracknum`   | integer   | not null                        |
-| `duration`   | integer   | not null                        |
-| `created_at` | datetime  | not null                        |
-| `updated_at` | datetime  | not null                        |
+| column name       | data type | details                         |
+|-------------------|-----------|---------------------------------|
+| `id`              | integer   | not null, primary key           |
+| `title`           | string    | not null, indexed               |
+| `album_id`        | integer   | not null, indexed, foreign key  |
+| `collabartist1_id`| integer   | indexed, foreign key            |
+| `collabartist2_id`| integer   | indexed, foreign key            |
+| `collabartist3_id`| integer   | indexed, foreign key            |
+| `tracknum`        | integer   | not null                        |
+| `duration`        | integer   | not null                        |
+| `created_at`      | datetime  | not null                        |
+| `updated_at`      | datetime  | not null                        |
 * `duration` is song length in seconds
 * `album_id` references `albums`
+* `collabartist_id` references `artists`
 * index on `title`
 * index on `album_id`
 * `belongs_to album`
+* `has_one album_artist` referencing `artists` through `album`
+* `belongs_to collab_artist`
 * `has_one like` (bonus/stretch feature)
 
 
@@ -50,8 +56,8 @@
 * `artist_id` references `artists`
 * index on `title`
 * index on `artist_id`
-* `belongs_to album_artist`, referencing artists
-* `has_many tracks`, referencing songs
+* `belongs_to album_artist`, referencing `artists`
+* `has_many tracks`, referencing `songs`
 
 
 ## `artists`
@@ -61,8 +67,8 @@
 | `name`       | string    | not null, indexed               |
 | `created_at` | datetime  | not null                        |
 | `updated_at` | datetime  | not null                        |
-* `has_many albums`, referencing albums
-
+* `has_many albums`, referencing `albums`
+* `has_many album_songs`, referencing `songs` through `album`
 
 ## `playlists`
 | column name   | data type | details                        |
@@ -75,6 +81,7 @@
 | `updated_at`  | datetime  | not null                       |
 * `user_id` references `users`
 * index on `user_id`
+* index on `updated_at`
 * `belongs_to user`
 * `has_many songs`
 
