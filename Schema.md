@@ -83,7 +83,7 @@
 * index on `user_id`
 * index on `updated_at`
 * `belongs_to user`
-* `has_many songs`
+* `has_many songs` referencing `songs` through `playlisted songs`
 
 
 ## `playlisted songs`
