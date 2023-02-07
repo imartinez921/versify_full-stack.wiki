@@ -36,7 +36,7 @@
 * `album_id` references `albums`
 * `collabartist_id` references `artists`
 * index on `title`
-* index on `album_id`
+* index on `:artist_id, :title, unique:true`
 * `belongs_to album`
 * `has_one album_artist` referencing `artists` through `album`
 * `belongs_to collab_artist`
@@ -55,7 +55,7 @@
 | `updated_at` | datetime  | not null                       |
 * `artist_id` references `artists`
 * index on `title`
-* index on `artist_id`
+* index on `[:artist_id, :title], unique: true`
 * `belongs_to album_artist`, referencing `artists`
 * `has_many tracks`, referencing `songs`
 
