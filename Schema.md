@@ -30,6 +30,7 @@
 | `collabartist3_id`| integer   | indexed, foreign key            |
 | `tracknum`        | integer   | not null                        |
 | `duration`        | integer   | not null                        |
+| `audio_file_url`  | string    | not null                        |
 | `created_at`      | datetime  | not null                        |
 | `updated_at`      | datetime  | not null                        |
 * `duration` is song length in seconds
@@ -38,8 +39,8 @@
 * index on `title`
 * index on `:artist_id, :title, unique:true`
 * `belongs_to album`
-* `has_one album_artist` referencing `artists` through `album`
 * `belongs_to collab_artist`
+* `has_one album_artist` referencing `artists` through `album`
 * `has_one like` (bonus/stretch feature)
 
 
