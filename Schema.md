@@ -30,14 +30,15 @@
 | `collabartist3_id`| integer   | indexed, foreign key            |
 | `tracknum`        | integer   | not null                        |
 | `duration`        | integer   | not null                        |
-| `audio_file_url`  | string    | not null                        |
+| `audio_url`       | string    | not null                        |
 | `created_at`      | datetime  | not null                        |
 | `updated_at`      | datetime  | not null                        |
 * `duration` is song length in seconds
 * `album_id` references `albums`
 * `collabartist_id` references `artists`
 * index on `title`
-* index on `:artist_id, :title, unique:true`
+* index on `:album_id, :title, unique:true`
+* index on `collabartist_id`
 * `belongs_to album`
 * `belongs_to collab_artist`
 * `has_one album_artist` referencing `artists` through `album`
@@ -52,11 +53,13 @@
 | `artist_id`  | integer   | not null, indexed, foreign key |
 | `year`       | integer   | not null                       |
 | `genre`      | string    | not null                       |
+| `photo_url`  | string    | indexed                        |
 | `created_at` | datetime  | not null                       |
 | `updated_at` | datetime  | not null                       |
 * `artist_id` references `artists`
 * index on `title`
 * index on `[:artist_id, :title], unique: true`
+* index on `photo_url`
 * `belongs_to album_artist`, referencing `artists`
 * `has_many tracks`, referencing `songs`
 
@@ -66,8 +69,11 @@
 |--------------|-----------|---------------------------------|
 | `id`         | integer   | not null, primary key           |
 | `name`       | string    | not null, indexed               |
+| `photo_url`  | string    | indexed                         |
 | `created_at` | datetime  | not null                        |
 | `updated_at` | datetime  | not null                        |
+* index on `name`
+* index on `photo_url`
 * `has_many albums`, referencing `albums`
 * `has_many album_songs`, referencing `songs` through `album`
 
@@ -75,7 +81,7 @@
 | column name   | data type | details                        |
 |---------------|-----------|--------------------------------|
 | `id`          | integer   | not null, primary key          |
-| `title`       | string    | not null, indexed     |
+| `title`       | string    | not null, indexed              |
 | `description` | string    | not null                       |
 | `user_id`     | integer   | not null, indexed, foreign key |
 | `created_at`  | datetime  | not null                       |
