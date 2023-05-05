@@ -86,7 +86,7 @@
 * `has_many songs` referencing `songs` through `playlisted songs`
 
 
-## `collab artists`
+## `collabs`
 This is a joins table to allow multiple collaboration artists to be associated with a song.
 | column name  | data type | details               |
 |--------------|-----------|-----------------------|
