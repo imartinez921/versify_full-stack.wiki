@@ -25,9 +25,6 @@
 | `id`              | integer   | not null, primary key           |
 | `title`           | string    | not null, indexed               |
 | `album_id`        | integer   | not null, indexed, foreign key  |
-| `collabartist1_id`| integer   | indexed, foreign key            |
-| `collabartist2_id`| integer   | indexed, foreign key            |
-| `collabartist3_id`| integer   | indexed, foreign key            |
 | `tracknum`        | integer   | not null                        |
 | `duration`        | integer   | not null                        |
 | `audio_url`       | string    | not null                        |
@@ -35,12 +32,9 @@
 | `updated_at`      | datetime  | not null                        |
 * `duration` is song length in seconds
 * `album_id` references `albums`
-* `collabartist_id` references `artists`
 * index on `title`
 * index on `:album_id, :title, unique:true`
-* index on `collabartist_id`
 * `belongs_to album`
-* `belongs_to collab_artist`
 * `has_one album_artist` referencing `artists` through `album`
 * `has_one like` (bonus/stretch feature)
 
@@ -62,7 +56,6 @@
 * index on `photo_url`
 * `belongs_to album_artist`, referencing `artists`
 * `has_many tracks`, referencing `songs`
-
 
 ## `artists`
 | column name  | data type | details                         |
@@ -91,6 +84,21 @@
 * index on `updated_at`
 * `belongs_to user`
 * `has_many songs` referencing `songs` through `playlisted songs`
+
+
+## `collab artists`
+This is a joins table to allow multiple collaboration artists to be associated with a song.
+| column name  | data type | details               |
+|--------------|-----------|-----------------------|
+| `song_id`    | integer   | not null, foreign key |
+| `artist_id`  | integer   | not null, foreign key |
+| `created_at` | datetime  | not null              |
+| `updated_at` | datetime  | not null              |
+* `song_id` references `Songs`
+* `artist_id` references `Artists`
+* index on `[:song_id, :artist_id], unique: true`
+* `belongs_to song`
+* `belongs_to artist`
 
 
 ## `playlisted songs`
