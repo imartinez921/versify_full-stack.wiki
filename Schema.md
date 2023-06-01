@@ -36,6 +36,9 @@
 * index on `:album_id, :title, unique:true`
 * `belongs_to album`
 * `has_one album_artist` referencing `artists` through `album`
+* `has_many collab_artists` referencing `artists` through `collab_artist`
+* `has_many playlisted` referencing `playlisted`
+* `has_many playlists` referencing `playlist` through `playlisted`
 * `has_one like` (bonus/stretch feature)
 
 
@@ -83,7 +86,8 @@
 * index on `user_id`
 * index on `updated_at`
 * `belongs_to user`
-* `has_many songs` referencing `songs` through `playlisted songs`
+* `has_many `playlisted` referencing `playlisted`
+* `has_many playlist_songs` referencing `songs` through `playlisted`
 
 
 ## `collabs`
@@ -97,11 +101,11 @@ This is a joins table to allow multiple collaboration artists to be associated w
 * `song_id` references `Songs`
 * `artist_id` references `Artists`
 * index on `[:song_id, :artist_id], unique: true`
-* `belongs_to song`
-* `belongs_to artist`
+* `belongs_to collab` referencing `songs`
+* `belongs_to collab_artist` referencing `artists`
 
 
-## `playlisted songs`
+## `playlisted`
 | column name   | data type | details                        |
 |---------------|-----------|--------------------------------|
 | `id`          | integer   | not null, primary key          |
