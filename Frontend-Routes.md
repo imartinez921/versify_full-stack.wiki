@@ -4,15 +4,15 @@
 	- `SessionForm`
 - `/signup`
 	- `SessionForm`
-- `/playlists/new`
-	- `PlaylistForm`
+- `/home`
+	- `HomeContainer`
 - `/playlists/:id`
-	- `PlaylistContainer`
+	- `PlaylistShowContainer`
 - `/albums/:id`
-	- `AlbumContainer`
+	- `AlbumShowContainer`
 - `/artist/:id`
-	- `ArtistContainer`
-- `/search/query?`
+	- `ArtistShowContainer`
+- ~~`/search/query?`~~ (for future search functions)
 	- `SearchForm`
 	- `SearchFormIndex`
 	- `/search/artists`
