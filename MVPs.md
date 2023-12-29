@@ -1,36 +1,38 @@
-Versify, a Spotify clone, is a music player that allows users to discover, save, and listen to music or podcasts while online on their desktop.
+Versify, a clone of the Spotify web client, is a music player that allows users to create, edit, and delete playlists as they listen to music.
 
-### 1. Hosting on Heroku
-
-### 2. New account creation, login, and guest/demo login
--   Users can sign up, sign in, and log out
+### 1. New account creation, login, and guest/demo login
+-   Users can sign up, login, and logout
 -   Demo login access for seeded database
 
-### 3. Playlists
+### 2. Playlists
 -   Users can create new playlists
 -   Users can edit and save their playlists
 -   Users can delete their playlists
 
-### 4. Embedded player footer
--   Player implements play, pause, next and back track, and sliding track scanner
--   Volume slider
+### 3. Embedded player footer
+-   Users can play, pause, and skip to the next or previous track.
+-   Users can see song information about what is currently playing.
 
-### 5. Home Page for user
--   Users can access recently played playlists/albums from their homepage
--   "Recently played" list updates dynamically
+### 4. Home Page for user
+-   Users can access recently played playlists from their homepage
+-   "Recently played" playlist index updates dynamically
 
-### 6. Search function
+### 5. View and listen to music
+-   Users can browse playlist, album, and artist views.
+-   UX updates dynamically if the user starts playing music from that current view.
+-   Users can play or queue songs from any view.
+-   Users can add songs to any playlist from any view.
+
+### 6. Future feature: Search
 -   Users can access search from button in side bar
 -   Search page retrieves relevant songs/playlists/artists/albums
--   Stretch: Category display filters by All / Songs / Albums / Artists / Playlists
+-   Stretch: Category display filters by All / Songs / Albums / Artists / Playlists.
 
-### 8. Production README (THU 8/25/2022, 0.5 days)
+### 7. Future feature: Liked Songs
+-   Users can save/remove Liked Songs.
 
-### 9. Bonus / Stretch: Liked Songs
--   Users can save/remove Liked Songs
+### 8. Future feature:  Lyrics Button
+-   Users can click lyrics button and view lyrics of the song currently playing.
 
-### 9. Bonus / Stretch: Lyrics Button
--   Users can click lyrics button and view lyrics of the song currently playing
-
-### 10. Bonus / Stretch: Queue Function
--   Users can add songs to a queue, which player will execute in order
+### 9. Future feature:  Queue Function
+-   Users can resume their queue from where they left off before logging out.
