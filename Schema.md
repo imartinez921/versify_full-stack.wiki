@@ -14,9 +14,9 @@
 * index on `username, unique: true`
 * index on `email, unique: true`
 * index on `session_token, unique: true`
-* `has_many playlists`
-* `has_many queued songs`
-* `has_many likings` (stretch feature), referencing songs through liked songs
+* ~~`has_many playlists`~~ (future association to `playlists` when users can be deleted)
+* ~~`has_many queued songs`~~ (in the future, the queue would be persisted to the database to be resumed)
+* ~~`has_many liked_songs`~~ (stretch feature), referencing songs through `likings`
 
 
 ## `songs`
@@ -28,6 +28,7 @@
 | `tracknum`        | integer   | not null                        |
 | `duration`        | integer   | not null                        |
 | `audio_url`       | string    | not null                        |
+| `album_image_url` | string    | not null                        |
 | `created_at`      | datetime  | not null                        |
 | `updated_at`      | datetime  | not null                        |
 * `duration` is song length in seconds
@@ -35,11 +36,11 @@
 * index on `title`
 * index on `:album_id, :title, unique:true`
 * `belongs_to album`
-* `has_one album_artist` referencing `artists` through `album`
+* `has_one song_artist` referencing `artists` through `album`
 * `has_many collab_artists` referencing `artists` through `collab_artist`
-* `has_many playlisted` referencing `playlisted`
+* `has_many playlisteds` referencing `playlisted`
 * `has_many playlists` referencing `playlist` through `playlisted`
-* `has_one like` (bonus/stretch feature)
+* ~~`has_one like`~~ (bonus/stretch feature)
 
 
 ## `albums`
@@ -62,16 +63,18 @@
 
 ## `artists`
 | column name  | data type | details                         |
-|--------------|-----------|---------------------------------|
-| `id`         | integer   | not null, primary key           |
-| `name`       | string    | not null, indexed               |
-| `photo_url`  | string    | indexed                         |
-| `created_at` | datetime  | not null                        |
-| `updated_at` | datetime  | not null                        |
+|------------—--|-----------|---------------------------------|
+| `id`            | integer   | not null, primary key           |
+| `name`          | string    | not null, indexed               |
+| `photo_url`     | string    | indexed                         |
+| `num_listeners` | string    | indexed                         |
+| `created_at`    | datetime  | not null                        |
+| `updated_at`    | datetime  | not null                        |
 * index on `name`
 * index on `photo_url`
 * `has_many albums`, referencing `albums`
-* `has_many album_songs`, referencing `songs` through `album`
+* `has_many collabs`, referencing `collabs`
+* `has_many collab_songs, reference `collabs` through `collabs`
 
 ## `playlists`
 | column name   | data type | details                        |
@@ -85,8 +88,8 @@
 * `user_id` references `users`
 * index on `user_id`
 * index on `updated_at`
-* `belongs_to user`
-* `has_many `playlisted` referencing `playlisted`
+* ~~`belongs_to user`~~ future association to `users` when users can be deleted
+* `has_many `playlisted` referencing `playlisted`, which are destroy-dependent
 * `has_many playlist_songs` referencing `songs` through `playlisted`
 
 
@@ -98,14 +101,15 @@ This is a joins table to allow multiple collaboration artists to be associated w
 | `artist_id`  | integer   | not null, foreign key |
 | `created_at` | datetime  | not null              |
 | `updated_at` | datetime  | not null              |
-* `song_id` references `Songs`
-* `artist_id` references `Artists`
+* `song_id` references `songs`
+* `artist_id` references `artists`
 * index on `[:song_id, :artist_id], unique: true`
 * `belongs_to collab` referencing `songs`
 * `belongs_to collab_artist` referencing `artists`
 
 
-## `playlisted`
+## `playlisteds`
+* This is a joins table to allow songs to be added to many playlists multiple times.
 | column name   | data type | details                        |
 |---------------|-----------|--------------------------------|
 | `id`          | integer   | not null, primary key          |
@@ -113,15 +117,16 @@ This is a joins table to allow multiple collaboration artists to be associated w
 | `playlist_id` | integer   | not null, indexed, foreign key |
 | `created_at`  | datetime  | not null                       |
 | `updated_at`  | datetime  | not null                       |
-* This is a joins table.
 * `song_id` references `songs`
 * `playlist_id` references `playlists`
-* index on `[:song_id, :playlist_id], unique: false`
+* index on `playlist_id`
+* index on `song_id`
 * `belongs_to song`
 * `belongs_to playlist`
 
 
 ## `liked songs` (bonus/stretch feature)
+* This would be a joins table allowing songs to be liked (once) by multiple users.
 | column name  | data type | details                        |
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
@@ -129,7 +134,6 @@ This is a joins table to allow multiple collaboration artists to be associated w
 | `user_id`    | integer   | not null, indexed, foreign key |
 | `created_at` | datetime  | not null                       |
 | `updated_at` | datetime  | not null                       |
-* This is a joins table.
 * `song_id` references `songs`
 * `user_id` references `users`
 * index on `[:song_id, :user_id], unique: true`
@@ -138,6 +142,7 @@ This is a joins table to allow multiple collaboration artists to be associated w
 
 
 ## `queued songs` (bonus/stretch feature)
+* This would be a joins table allowing songs to be saved in the queues of multiple users.
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
 | `id`        | integer   | not null, primary key          |
@@ -145,7 +150,6 @@ This is a joins table to allow multiple collaboration artists to be associated w
 | `user_id`   | integer   | not null, indexed, foreign key |
 | `created_at`| datetime  | not null                       |
 | `updated_at`| datetime  | not null                       |
-* This is a joins table.
 * `song_id` references `songs`
 * `user_id` references `users`
 * index on `song_id`
