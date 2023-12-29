@@ -1,6 +1,6 @@
 ## **Welcome to the Versify Wiki!**
 
-[Live on Heroku](https://versify-idm-402fcc1678c6.herokuapp.com/#/)
+[Live on Heroku](https://versify-idm-402fcc1678c6.herokuapp.com/)
 
 **Feel free to use these design docs to become more familiar with my full-stack project: Versify, a clone of Spotify's web client.**
 
