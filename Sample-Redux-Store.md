@@ -14,7 +14,7 @@
                 }
             ],
             queueSources: [ 
-                // Stores the path from which the song was queued, uses parallele indexing to queue 
+                // Stores the path from which the song was queued, uses parallel indexing to queue  array
                 "/playlist/4",
             ],
         },
