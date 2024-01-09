@@ -62,14 +62,14 @@
 * `has_many tracks`, referencing `songs`
 
 ## `artists`
-| column name  | data type | details                         |
-|------------—--|-----------|---------------------------------|
-| `id`            | integer   | not null, primary key           |
-| `name`          | string    | not null, indexed               |
-| `photo_url`     | string    | indexed                         |
-| `num_listeners` | string    | indexed                         |
-| `created_at`    | datetime  | not null                        |
-| `updated_at`    | datetime  | not null                        |
+| Column Name      | Data Type | Details                          |
+|-------------------|-----------|----------------------------------|
+| `id`              | integer   | not null, primary key            |
+| `name`            | string    | not null, indexed                |
+| `photo_url`       | string    | indexed                          |
+| `num_listeners`   | string    | indexed                          |
+| `created_at`      | datetime  | not null                         |
+| `updated_at`      | datetime  | not null                         |
 * index on `name`
 * index on `photo_url`
 * `has_many albums`, referencing `albums`
@@ -109,14 +109,16 @@ This is a joins table to allow multiple collaboration artists to be associated w
 
 
 ## `playlisteds`
-* This is a joins table to allow songs to be added to many playlists multiple times.
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| `id`          | integer   | not null, primary key          |
-| `song_id`     | integer   | not null, indexed, foreign key |
-| `playlist_id` | integer   | not null, indexed, foreign key |
-| `created_at`  | datetime  | not null                       |
-| `updated_at`  | datetime  | not null                       |
+This is a joins table to allow songs to be added to many playlists multiple times.
+
+| Column Name   | Data Type | Details                           |
+|---------------|-----------|-----------------------------------|
+| `id`          | integer   | not null, primary key             |
+| `song_id`     | integer   | not null, indexed, foreign key    |
+| `playlist_id` | integer   | not null, indexed, foreign key    |
+| `created_at`  | datetime  | not null                          |
+| `updated_at`  | datetime  | not null                          |
+
 * `song_id` references `songs`
 * `playlist_id` references `playlists`
 * index on `playlist_id`
@@ -126,14 +128,15 @@ This is a joins table to allow multiple collaboration artists to be associated w
 
 
 ## `liked songs` (bonus/stretch feature)
-* This would be a joins table allowing songs to be liked (once) by multiple users.
-| column name  | data type | details                        |
-|--------------|-----------|--------------------------------|
-| `id`         | integer   | not null, primary key          |
-| `song_id`    | integer   | not null, indexed, foreign key |
-| `user_id`    | integer   | not null, indexed, foreign key |
-| `created_at` | datetime  | not null                       |
-| `updated_at` | datetime  | not null                       |
+This would be a joins table allowing songs to be liked (once) by multiple users.
+
+| Column Name | Data Type | Details                        |
+|-------------|-----------|--------------------------------|
+| `id`        | integer   | not null, primary key          |
+| `song_id`   | integer   | not null, indexed, foreign key |
+| `user_id`   | integer   | not null, indexed, foreign key |
+| `created_at`| datetime  | not null                       |
+| `updated_at`| datetime  | not null                       |
 * `song_id` references `songs`
 * `user_id` references `users`
 * index on `[:song_id, :user_id], unique: true`
@@ -142,7 +145,8 @@ This is a joins table to allow multiple collaboration artists to be associated w
 
 
 ## `queued songs` (bonus/stretch feature)
-* This would be a joins table allowing songs to be saved in the queues of multiple users.
+This would be a joins table allowing songs to be saved in the queues of multiple users.
+
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
 | `id`        | integer   | not null, primary key          |
