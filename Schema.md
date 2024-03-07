@@ -74,7 +74,7 @@
 * index on `photo_url`
 * `has_many albums`, referencing `albums`
 * `has_many collabs`, referencing `collabs`
-* `has_many collab_songs, reference `collabs` through `collabs`
+* `has_many collab_songs`, referencing `songs` through `collabs`
 
 ## `playlists`
 | column name   | data type | details                        |
