@@ -11,11 +11,12 @@
                     numListeners: 36907065,
                     photoUrl: "https://versify-dev.s3.amazonaws.com/images/artists/avatar-alicia-keys.jpeg",
                     source: "artist",
-                }
+                },
+                ...
             ],
             queueSources: [ 
-                // Stores the path from which the song was queued, uses parallel indexing to queue  array
-                "/playlist/4",
+                // Stores the path from which the song was queued, implementing parallel indexing to queue array
+                "/playlist/4", ...
             ],
         },
         playlists:[ // Ordered playlist objects rendered on the sidebar
@@ -40,7 +41,7 @@
             },
             ...
         ],
-        albums: [ // Ordered album objects rendered on current Album view
+        albums: [ // Ordered album objects if currently rendering an Artist view
             {
                 albumPhotoUrl: "https://versify-dev....jpeg",
                 id: 6,
@@ -48,8 +49,8 @@
                 year: 2021
             }
         ],
-        songs: { // Artist View requires separation of allSongs & collabSongs
-            allSongs: [ // ALL ordered song objects by this artist
+        songs: { // Ordered song objects if currently rendering a view with a song index, eg. Album or Playlist view
+            allSongs: [ // ALL ordered song objects by this artist – Artist View requires separation of allSongs & collabSongs
                 { 
                     id: 9,
                     title: "Like Water (Originals)",
@@ -60,25 +61,25 @@
             ],
             collabSongs: [], // Ordered collab objects with this artist
         },
-        currentItem: { // This is the item currently being viewed, ie. Artist view
+        currentItem: { // This is the item currently being viewed, eg. Artist view or Album view. In this case, it is an Artist view
             id: 9,
             name: "Alicia Keys",
             numListeners: 36907065,
             photoUrl: "https://versify-dev....jpeg",
             source: "artist",
         },
-        users: { // User who is currently logged in
+        users: { // Info of user who is currently logged in
             1: { id: 1, username: 'userdemo' }
         } 
     },
-    ux: { // Playlist modals/dropdowns are controlled by ux slice of state
+    ux: { // Playlist modals/dropdowns are controlled by UX slice of state
         playlistNavDropdown: { isOpen: false },
         playlistEditModal: { isOpen: false },
     },
-    session: {
+    session: { // ID of current user
         id: user.id
     },
-    errors: {
+    errors: { // Errors, if any, that would need to be rendered on the current page for the user
         session: ['Could not log in'],
         playlist: ['Could not create playlist'],
     }
